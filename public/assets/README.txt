@@ -1,0 +1,1 @@
+Aset foto profil yang diunggah. Hubungkan ke field admin_photo melalui Mode Pengelola setelah backend siap.\n
