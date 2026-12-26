@@ -19,7 +19,7 @@ begin
   end if;
 
   insert into public.portal_secrets (id, module_password_hash, updated_at)
-  values (1, extensions.crypt(p_password, extensions.gen_salt('bf')), now())
+  values (1, crypt(p_password, gen_salt('bf')), now())
   on conflict (id) do update
     set module_password_hash = excluded.module_password_hash,
         updated_at = now();
@@ -43,7 +43,7 @@ begin
   from public.portal_secrets where id = 1;
 
   if stored_hash is null or p_password is null
-     or extensions.crypt(p_password, stored_hash) <> stored_hash then
+     or crypt(p_password, stored_hash) <> stored_hash then
     return jsonb_build_object('ok', false, 'message', 'Password PORTAL KESISWAAN tidak sesuai.');
   end if;
 
