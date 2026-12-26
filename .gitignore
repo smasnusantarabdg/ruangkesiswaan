@@ -1,0 +1,29 @@
+
+# Dependencies
+node_modules/
+functions/node_modules/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*service-account*.json
+serviceAccountKey.json
+
+# Firebase local files
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Build and temporary files
+dist/
+build/
+.cache/
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
