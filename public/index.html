@@ -878,7 +878,7 @@
     <div class="modal-head"><h2 id="adminLoginTitle">Login Administrator Kesiswaan</h2><button class="modal-close" data-close="adminLoginModal" aria-label="Tutup">×</button></div>
     <div class="notice error" id="adminLoginNotice"></div>
     <form id="adminLoginForm">
-      <label class="form-label" for="adminUsername">Username administrator</label><input class="form-control" id="adminUsername" autocomplete="username" required>
+      <label class="form-label" for="adminUsername">Email administrator</label><input class="form-control" id="adminUsername" type="email" autocomplete="username" required>
       <label class="form-label" for="adminPassword">Password administrator</label><input class="form-control" id="adminPassword" type="password" autocomplete="current-password" required>
       <button class="action-button full" type="submit" id="adminLoginSubmit">Masuk ke Ruang Kesiswaan →</button>
     </form>
@@ -1036,8 +1036,9 @@
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script type="module" src="./js/firebase-config.js"></script>
-<script type="module" src="./js/firebase-api.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="./js/supabase-config.js"></script>
+<script src="./js/supabase-api.js"></script>
 <script>
   /* RUANG KESISWAAN v1.6 — role-based entrance and single-admin-login experience. */
   'use strict';
@@ -1102,7 +1103,7 @@
   }
   function clearNotice(id){const el=$(id);if(el){el.className='notice '+(id.toLowerCase().includes('error')?'error':'success');el.textContent='';}}
   function rpc(method,args,success,failure){
-    if(!window.RK_API){failure&&failure(new Error('Firebase belum siap. Periksa konfigurasi Firebase dan koneksi internet.'));return;}
+    if(!window.RK_API){failure&&failure(new Error('Supabase belum siap. Periksa konfigurasi Supabase dan koneksi internet.'));return;}
     window.RK_API.call(method,args||[]).then(res=>success&&success(res)).catch(err=>failure&&failure(err));
   }
   function enterWorkspace(role){
