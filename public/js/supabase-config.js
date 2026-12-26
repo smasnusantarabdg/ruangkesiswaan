@@ -1,5 +1,5 @@
-export const SUPABASE_URL =
-  "https://xxtpynlncqvhhilmurkk.supabase.co";
-
-export const SUPABASE_ANON_KEY =
-  "sb_publishable_V6turDauZp2ig8oNrRyjQA_JBPNiYfZ";
+/* Public Supabase browser configuration. Never put service_role/secret keys here. */
+window.RK_SUPABASE_CONFIG = {
+  url: "https://xxtpynlncqvhhilmurkk.supabase.co",
+  anonKey: "sb_publishable_V6turDauZp2ig8oNrRyjQA_JBPNiYfZ"
+};
